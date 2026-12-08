@@ -2,6 +2,8 @@
 
 Infraestrutura como código (Terraform) do WineFlow na AWS.
 
+Painel DevSecOps (Grafana) do projeto: [dashboard/](dashboard/README.md).
+
 ## O que é provisionado
 
 | Recurso        | Detalhes                                                                                        |
