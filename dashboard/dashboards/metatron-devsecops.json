@@ -16,6 +16,22 @@
   "refresh": "10s",
   "panels": [
     {
+      "id": 100,
+      "type": "text",
+      "title": "",
+      "transparent": true,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 3
+      },
+      "options": {
+        "mode": "html",
+        "content": "<div style=\"display:flex;align-items:center;justify-content:center;gap:24px;height:100%\">\n<img src=\"/public/img/wineflow/devsecops.png\" alt=\"DevSecOps\" style=\"height:68px;background:#fff;border-radius:10px;padding:4px 8px\">\n<div>\n<div style=\"font-size:26px;font-weight:600;letter-spacing:1px\">DEVSECOPS COMMAND CENTER</div>\n<div style=\"font-size:13px;opacity:.7\">WineFlow · monitorização unificada · dados simulados</div>\n</div>\n</div>"
+      }
+    },
+    {
       "id": 1,
       "type": "stat",
       "title": "S3 · Data Lake",
@@ -25,7 +41,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 0,
+        "y": 3,
         "w": 8,
         "h": 3
       },
@@ -120,7 +136,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 0,
+        "y": 3,
         "w": 8,
         "h": 3
       },
@@ -215,7 +231,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 0,
+        "y": 3,
         "w": 8,
         "h": 3
       },
@@ -310,9 +326,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 3,
+        "y": 6,
         "w": 6,
-        "h": 5
+        "h": 4
       },
       "targets": [
         {
@@ -348,7 +364,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 36
         }
       }
     },
@@ -362,9 +378,9 @@
       },
       "gridPos": {
         "x": 6,
-        "y": 3,
+        "y": 6,
         "w": 6,
-        "h": 5
+        "h": 4
       },
       "targets": [
         {
@@ -400,7 +416,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 36
         }
       }
     },
@@ -414,9 +430,9 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 3,
+        "y": 6,
         "w": 6,
-        "h": 5
+        "h": 4
       },
       "targets": [
         {
@@ -452,7 +468,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 36
         }
       }
     },
@@ -466,9 +482,9 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 3,
+        "y": 6,
         "w": 6,
-        "h": 5
+        "h": 4
       },
       "targets": [
         {
@@ -504,7 +520,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 36
         }
       }
     },
@@ -518,7 +534,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 8,
+        "y": 10,
         "w": 7,
         "h": 8
       },
@@ -571,7 +587,7 @@
       },
       "gridPos": {
         "x": 7,
-        "y": 8,
+        "y": 10,
         "w": 9,
         "h": 8
       },
@@ -685,7 +701,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 8,
+        "y": 10,
         "w": 8,
         "h": 8
       },
@@ -754,7 +770,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 16,
+        "y": 18,
         "w": 12,
         "h": 3
       },
@@ -826,7 +842,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 16,
+        "y": 18,
         "w": 12,
         "h": 3
       },
