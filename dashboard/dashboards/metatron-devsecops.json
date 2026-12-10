@@ -151,7 +151,7 @@
           "csvContent": "status\nATENÇÃO"
         }
       ],
-      "description": "Estados: SEGURA / ATENÇÃO / EXPOSTA. ATENÇÃO: portas 22 e 6901 abertas para qualquer IP.",
+      "description": "Estados: SEGURA / ATENÇÃO / EXPOSTA. ATENÇÃO: o Nmap encontrou o SSH (22) aberto para a internet; a API (5000) está filtrada pelo firewall.",
       "fieldConfig": {
         "defaults": {
           "color": {
@@ -341,12 +341,24 @@
           "csvContent": "achados\n1"
         }
       ],
-      "description": "Achados abertos dos testes no Metatron, por gravidade.",
+      "description": "Achados validados pela equipe nos testes do Metatron (Nmap, Metasploit e Hydra). Crítico: senha do KasmVNC descoberta pelo Hydra. Médio: SSH exposto. Baixo: versão do OpenSSH exposta.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "dark-red"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5f6168",
+                "value": null
+              },
+              {
+                "color": "dark-red",
+                "value": 1
+              }
+            ]
           }
         },
         "overrides": []
@@ -390,15 +402,27 @@
             "uid": "testdata"
           },
           "scenarioId": "csv_content",
-          "csvContent": "achados\n2"
+          "csvContent": "achados\n0"
         }
       ],
-      "description": "Achados abertos dos testes no Metatron, por gravidade.",
+      "description": "Achados validados pela equipe nos testes do Metatron (Nmap, Metasploit e Hydra). Crítico: senha do KasmVNC descoberta pelo Hydra. Médio: SSH exposto. Baixo: versão do OpenSSH exposta.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "red"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5f6168",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
           }
         },
         "overrides": []
@@ -442,15 +466,27 @@
             "uid": "testdata"
           },
           "scenarioId": "csv_content",
-          "csvContent": "achados\n3"
+          "csvContent": "achados\n1"
         }
       ],
-      "description": "Achados abertos dos testes no Metatron, por gravidade.",
+      "description": "Achados validados pela equipe nos testes do Metatron (Nmap, Metasploit e Hydra). Crítico: senha do KasmVNC descoberta pelo Hydra. Médio: SSH exposto. Baixo: versão do OpenSSH exposta.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#FF780A"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5f6168",
+                "value": null
+              },
+              {
+                "color": "#FF780A",
+                "value": 1
+              }
+            ]
           }
         },
         "overrides": []
@@ -494,15 +530,27 @@
             "uid": "testdata"
           },
           "scenarioId": "csv_content",
-          "csvContent": "achados\n2"
+          "csvContent": "achados\n1"
         }
       ],
-      "description": "Achados abertos dos testes no Metatron, por gravidade.",
+      "description": "Achados validados pela equipe nos testes do Metatron (Nmap, Metasploit e Hydra). Crítico: senha do KasmVNC descoberta pelo Hydra. Médio: SSH exposto. Baixo: versão do OpenSSH exposta.",
       "fieldConfig": {
         "defaults": {
           "color": {
-            "mode": "fixed",
-            "fixedColor": "#5f6168"
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "#5f6168",
+                "value": null
+              },
+              {
+                "color": "#5f6168",
+                "value": 1
+              }
+            ]
           }
         },
         "overrides": []
@@ -527,7 +575,7 @@
     {
       "id": 8,
       "type": "barchart",
-      "title": "Achados por ferramenta",
+      "title": "Achados por fase do teste",
       "datasource": {
         "type": "grafana-testdata-datasource",
         "uid": "testdata"
@@ -546,32 +594,94 @@
             "uid": "testdata"
           },
           "scenarioId": "csv_content",
-          "csvContent": "Ferramenta,Achados\nNmap,3\nHydra,2\nMetasploit,1\nTrivy,2"
+          "csvContent": "Fase,Crítico,Alto,Médio,Baixo\n1 · Nmap,,,1,\n2 · Metasploit,,,,1\n3 · Hydra,1,,,"
         }
       ],
-      "description": "Quem encontrou cada um dos 8 achados abertos da matriz.",
+      "description": "Fase 1, reconhecimento: o Nmap achou o SSH (22) aberto para a internet. Fase 2, enumeração: o Metasploit leu o banner com a versão do OpenSSH. Fase 3, ataque: o Hydra descobriu a senha do KasmVNC (6901) por força bruta.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "fixed",
             "fixedColor": "#FF780A"
           },
+          "decimals": 0,
           "custom": {
             "fillOpacity": 90,
             "lineWidth": 0
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Crítico"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "dark-red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Alto"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Médio"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FF780A"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Baixo"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5f6168"
+                }
+              }
+            ]
+          }
+        ]
       },
       "options": {
-        "xField": "Ferramenta",
+        "xField": "Fase",
         "orientation": "vertical",
-        "stacking": "none",
+        "stacking": "normal",
         "showValue": "auto",
         "barWidth": 0.6,
         "groupWidth": 0.7,
         "legend": {
-          "showLegend": false,
+          "showLegend": true,
           "displayMode": "list",
           "placement": "bottom"
         }
@@ -580,7 +690,7 @@
     {
       "id": 9,
       "type": "barchart",
-      "title": "Achados abertos x corrigidos",
+      "title": "Triagem: a IA prioriza, a equipe valida",
       "datasource": {
         "type": "grafana-testdata-datasource",
         "uid": "testdata"
@@ -599,16 +709,17 @@
             "uid": "testdata"
           },
           "scenarioId": "csv_content",
-          "csvContent": "Situação,Abertos,Corrigidos\nAchados,8,4"
+          "csvContent": "Triagem,Levantados pela IA,Validados pela equipe,Descartados\nAchados,4,3,1"
         }
       ],
-      "description": "12 achados no total: 4 já corrigidos e 8 abertos (os mesmos da matriz).",
+      "description": "A IA leu as saídas do Nmap e do Metasploit e levantou 4 riscos. A equipe confirmou 3 e descartou 1 falso positivo: a porta 5000 está filtrada, o que não a torna explorável.",
       "fieldConfig": {
         "defaults": {
           "color": {
             "mode": "fixed",
             "fixedColor": "#FF780A"
           },
+          "decimals": 0,
           "custom": {
             "fillOpacity": 90,
             "lineWidth": 0
@@ -618,7 +729,22 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Corrigidos"
+              "options": "Levantados pela IA"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "purple"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Validados pela equipe"
             },
             "properties": [
               {
@@ -629,11 +755,26 @@
                 }
               }
             ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Descartados"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#5f6168"
+                }
+              }
+            ]
           }
         ]
       },
       "options": {
-        "xField": "Situação",
+        "xField": "Triagem",
         "orientation": "vertical",
         "stacking": "none",
         "showValue": "auto",

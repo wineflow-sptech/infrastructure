@@ -24,14 +24,14 @@ Monitorização unificada do WineFlow em uma tela. Todos os valores são simulad
 | VPC · rede | SEGURA / ATENÇÃO / EXPOSTA |
 | IA · Gemini / Grok | RODANDO / PARADA |
 | ETL (PySpark) | ATIVA / INATIVA |
-| Matriz de segurança | Achados abertos no Metatron: crítico, alto, médio e baixo |
+| Matriz de segurança | Achados validados nos testes do Metatron: crítico 1, alto 0, médio 1, baixo 1 |
 | Saúde da plataforma | % de checagens OK |
-| Achados por ferramenta (colunas) | Quem encontrou cada achado: Nmap, Hydra, Metasploit, Trivy |
-| Achados abertos x corrigidos (colunas) | 12 achados no total: 4 corrigidos e 8 abertos |
+| Achados por fase do teste (colunas por gravidade) | 1 · Nmap: SSH (22) exposto (médio). 2 · Metasploit: versão do OpenSSH no banner (baixo). 3 · Hydra: senha do KasmVNC (6901) descoberta (crítico) |
+| Triagem IA + equipe (colunas) | A IA levantou 4 riscos; a equipe validou 3 e descartou 1 falso positivo (porta 5000 filtrada não é explorável) |
 
-Os gráficos de achados batem com a matriz: os mesmos 8 achados abertos.
+Os números vêm dos testes no Metatron (Nmap, Metasploit e Hydra) e batem com a matriz: 3 achados validados. A recomendação para o crítico é política de senha forte e verificação em duas etapas.
 
-O VPC aparece como **ATENÇÃO** porque, no Terraform real, as portas 22 e 6901 aceitam qualquer IP.
+O VPC aparece como **ATENÇÃO** porque o Nmap encontrou o SSH (22) aberto para a internet. A API (5000) está filtrada pelo firewall.
 
 ### Saúde da plataforma
 
@@ -44,7 +44,7 @@ Em `dashboards/metatron-devsecops.json`, troque o texto do `csvContent` do paine
 ## Roteiro de apresentação
 
 1. KPIs do topo: a infraestrutura (S3, VPC) e a IA estão de pé?
-2. Matriz de segurança e achados: o que os testes no Metatron encontraram, com qual ferramenta, e quanto já foi corrigido.
+2. Matriz de segurança e achados: o que cada fase do teste (Nmap → Metasploit → Hydra) encontrou e como a IA prioriza e a equipe valida.
 3. Rodapé: a saúde resume tudo em um número, e o ETL mostra se os dados estão sendo processados.
 
 Os testes de segurança rodam somente no ambiente do Metatron, nunca no ambiente oficial do PI.
