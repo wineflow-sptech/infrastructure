@@ -527,7 +527,7 @@
     {
       "id": 8,
       "type": "barchart",
-      "title": "Leituras recebidas por sensor · últimas 24h",
+      "title": "Achados por ferramenta",
       "datasource": {
         "type": "grafana-testdata-datasource",
         "uid": "testdata"
@@ -535,60 +535,7 @@
       "gridPos": {
         "x": 0,
         "y": 10,
-        "w": 8,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "Sensor,Leituras\nVibração,86400\nTemperatura,8640\nEsteira,17280"
-        }
-      ],
-      "description": "Arquivos que chegaram ao S3 Bronze. Vibração envia 1 leitura por segundo, temperatura a cada 10 s e esteira a cada 5 s.",
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "blue"
-          },
-          "custom": {
-            "fillOpacity": 90,
-            "lineWidth": 0
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "xField": "Sensor",
-        "orientation": "vertical",
-        "stacking": "none",
-        "showValue": "auto",
-        "barWidth": 0.6,
-        "groupWidth": 0.7,
-        "legend": {
-          "showLegend": false,
-          "displayMode": "list",
-          "placement": "bottom"
-        }
-      }
-    },
-    {
-      "id": 9,
-      "type": "barchart",
-      "title": "Achados por ferramenta",
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      },
-      "gridPos": {
-        "x": 8,
-        "y": 10,
-        "w": 8,
+        "w": 12,
         "h": 8
       },
       "targets": [
@@ -631,7 +578,7 @@
       }
     },
     {
-      "id": 10,
+      "id": 9,
       "type": "barchart",
       "title": "Achados abertos x corrigidos",
       "datasource": {
@@ -639,9 +586,9 @@
         "uid": "testdata"
       },
       "gridPos": {
-        "x": 16,
+        "x": 12,
         "y": 10,
-        "w": 8,
+        "w": 12,
         "h": 8
       },
       "targets": [
@@ -700,7 +647,7 @@
       }
     },
     {
-      "id": 11,
+      "id": 10,
       "type": "stat",
       "title": "Saúde da plataforma · checagens OK",
       "datasource": {
@@ -772,7 +719,7 @@
       }
     },
     {
-      "id": 12,
+      "id": 11,
       "type": "stat",
       "title": "ETL",
       "datasource": {

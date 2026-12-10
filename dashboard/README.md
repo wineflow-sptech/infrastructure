@@ -26,7 +26,6 @@ Monitorização unificada do WineFlow em uma tela. Todos os valores são simulad
 | ETL (PySpark) | ATIVA / INATIVA |
 | Matriz de segurança | Achados abertos no Metatron: crítico, alto, médio e baixo |
 | Saúde da plataforma | % de checagens OK |
-| Leituras por sensor (colunas) | Leituras que chegaram ao S3 Bronze nas últimas 24h: vibração (1 por segundo), temperatura (a cada 10 s) e esteira (a cada 5 s) |
 | Achados por ferramenta (colunas) | Quem encontrou cada achado: Nmap, Hydra, Metasploit, Trivy |
 | Achados abertos x corrigidos (colunas) | 12 achados no total: 4 corrigidos e 8 abertos |
 
@@ -45,8 +44,7 @@ Em `dashboards/metatron-devsecops.json`, troque o texto do `csvContent` do paine
 ## Roteiro de apresentação
 
 1. KPIs do topo: a infraestrutura (S3, VPC) e a IA estão de pé?
-2. Leituras por sensor: o pipeline de dados está recebendo os sensores.
-3. Matriz de segurança e achados: o que os testes no Metatron encontraram, com qual ferramenta, e quanto já foi corrigido.
-4. Rodapé: a saúde resume tudo em um número, e o ETL mostra se os dados estão sendo processados.
+2. Matriz de segurança e achados: o que os testes no Metatron encontraram, com qual ferramenta, e quanto já foi corrigido.
+3. Rodapé: a saúde resume tudo em um número, e o ETL mostra se os dados estão sendo processados.
 
 Os testes de segurança rodam somente no ambiente do Metatron, nunca no ambiente oficial do PI.
