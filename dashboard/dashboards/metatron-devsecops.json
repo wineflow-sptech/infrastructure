@@ -21,8 +21,8 @@
       "gridPos": {
         "x": 0,
         "y": 0,
-        "w": 4,
-        "h": 3
+        "w": 6,
+        "h": 2
       },
       "targets": [
         {
@@ -57,7 +57,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 20
+          "valueSize": 16
         }
       },
       "datasource": {
@@ -68,114 +68,12 @@
     {
       "id": 2,
       "type": "stat",
-      "title": "Metatron · Kali",
-      "gridPos": {
-        "x": 4,
-        "y": 0,
-        "w": 4,
-        "h": 3
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "status\nONLINE"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#FF780A"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "text": {
-          "valueSize": 20
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 3,
-      "type": "stat",
-      "title": "Alvo · LocalStack",
-      "gridPos": {
-        "x": 8,
-        "y": 0,
-        "w": 4,
-        "h": 3
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "status\nONLINE"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "green"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "text": {
-          "valueSize": 20
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 4,
-      "type": "stat",
       "title": "Security Group",
       "gridPos": {
-        "x": 12,
+        "x": 6,
         "y": 0,
-        "w": 4,
-        "h": 3
+        "w": 6,
+        "h": 2
       },
       "targets": [
         {
@@ -210,7 +108,109 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 20
+          "valueSize": 16
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Metatron · Kali",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 2
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "status\nONLINE"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FF780A"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 16
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "IA · Gemini / Grok",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 2
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "status\nPLANEJADO"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5f6168"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 16
         }
       },
       "datasource": {
@@ -221,127 +221,12 @@
     {
       "id": 5,
       "type": "stat",
-      "title": "IA · Gemini / Grok",
-      "gridPos": {
-        "x": 16,
-        "y": 0,
-        "w": 4,
-        "h": 3
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "status\nPLANEJADO"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#5f6168"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "text": {
-          "valueSize": 20
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 6,
-      "type": "stat",
-      "title": "ETL · PySpark",
-      "gridPos": {
-        "x": 20,
-        "y": 0,
-        "w": 4,
-        "h": 3
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "status\nPLANEJADO"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#5f6168"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "/.*/",
-          "values": false
-        },
-        "colorMode": "background",
-        "graphMode": "none",
-        "textMode": "value",
-        "justifyMode": "center",
-        "text": {
-          "valueSize": 20
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 7,
-      "type": "row",
-      "title": "Matriz de segurança (achados ilustrativos do Metatron)",
-      "gridPos": {
-        "x": 0,
-        "y": 3,
-        "w": 24,
-        "h": 1
-      },
-      "collapsed": false,
-      "panels": []
-    },
-    {
-      "id": 8,
-      "type": "stat",
       "title": "Crítico",
       "gridPos": {
         "x": 0,
-        "y": 4,
-        "w": 4,
-        "h": 5
+        "y": 2,
+        "w": 7,
+        "h": 3
       },
       "targets": [
         {
@@ -376,7 +261,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 30
         }
       },
       "datasource": {
@@ -385,14 +270,14 @@
       }
     },
     {
-      "id": 9,
+      "id": 6,
       "type": "stat",
       "title": "Alto",
       "gridPos": {
-        "x": 4,
-        "y": 4,
-        "w": 4,
-        "h": 5
+        "x": 0,
+        "y": 5,
+        "w": 7,
+        "h": 3
       },
       "targets": [
         {
@@ -427,7 +312,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 30
         }
       },
       "datasource": {
@@ -436,14 +321,14 @@
       }
     },
     {
-      "id": 10,
+      "id": 7,
       "type": "stat",
       "title": "Médio",
       "gridPos": {
-        "x": 8,
-        "y": 4,
-        "w": 4,
-        "h": 5
+        "x": 0,
+        "y": 8,
+        "w": 7,
+        "h": 3
       },
       "targets": [
         {
@@ -478,7 +363,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 30
         }
       },
       "datasource": {
@@ -487,14 +372,14 @@
       }
     },
     {
-      "id": 11,
+      "id": 8,
       "type": "stat",
       "title": "Baixo",
       "gridPos": {
-        "x": 12,
-        "y": 4,
-        "w": 4,
-        "h": 5
+        "x": 0,
+        "y": 11,
+        "w": 7,
+        "h": 3
       },
       "targets": [
         {
@@ -529,7 +414,7 @@
         "textMode": "value",
         "justifyMode": "center",
         "text": {
-          "valueSize": 44
+          "valueSize": 30
         }
       },
       "datasource": {
@@ -538,306 +423,14 @@
       }
     },
     {
-      "id": 12,
-      "type": "gauge",
-      "title": "Score de segurança",
-      "gridPos": {
-        "x": 16,
-        "y": 4,
-        "w": 8,
-        "h": 5
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "random_walk",
-          "startValue": 62,
-          "min": 60,
-          "max": 64,
-          "spread": 0.5,
-          "noise": 0
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "decimals": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 50
-              },
-              {
-                "color": "green",
-                "value": 80
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showThresholdMarkers": true,
-        "showThresholdLabels": false
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 13,
-      "type": "bargauge",
-      "title": "Risco por componente (0 a 10)",
-      "gridPos": {
-        "x": 0,
-        "y": 9,
-        "w": 8,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "Componente,Risco\nSSH da EC2 (22),9\nKasmVNC (6901),8\nBroker MQTT,6\nAPI Gateway,4\nBuckets S3,2"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "min": 0,
-          "max": 10,
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 4
-              },
-              {
-                "color": "red",
-                "value": 7
-              }
-            ]
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [],
-          "fields": "",
-          "values": true
-        },
-        "displayMode": "gradient",
-        "orientation": "horizontal",
-        "showUnfilled": true,
-        "valueMode": "color",
-        "namePlacement": "left",
-        "sizing": "auto"
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 14,
-      "type": "barchart",
-      "title": "Achados por ferramenta",
-      "gridPos": {
-        "x": 8,
-        "y": 9,
-        "w": 8,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "Ferramenta,Achados\nNmap,4\nHydra,2\nMetasploit,1\nTrivy,3\nIA,4"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#FF780A"
-          },
-          "custom": {
-            "fillOpacity": 85,
-            "lineWidth": 0
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "xField": "Ferramenta",
-        "orientation": "vertical",
-        "showValue": "always",
-        "legend": {
-          "showLegend": false
-        },
-        "barWidth": 0.6
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 15,
-      "type": "timeseries",
-      "title": "Tentativas de login no alvo (Hydra) · simulado",
-      "gridPos": {
-        "x": 16,
-        "y": 9,
-        "w": 8,
-        "h": 8
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "random_walk",
-          "startValue": 40,
-          "min": 10,
-          "max": 90,
-          "spread": 12,
-          "noise": 0,
-          "alias": "tentativas"
-        },
-        {
-          "refId": "B",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "random_walk",
-          "startValue": 36,
-          "min": 8,
-          "max": 85,
-          "spread": 10,
-          "noise": 0,
-          "alias": "bloqueadas"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "short",
-          "decimals": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              }
-            ]
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#FF780A"
-          },
-          "custom": {
-            "thresholdsStyle": {
-              "mode": "dashed"
-            },
-            "fillOpacity": 12,
-            "lineWidth": 2
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "bloqueadas"
-            },
-            "properties": [
-              {
-                "id": "color",
-                "value": {
-                  "mode": "fixed",
-                  "fixedColor": "green"
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "legend": {
-          "showLegend": true,
-          "displayMode": "list",
-          "placement": "bottom"
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 16,
-      "type": "row",
-      "title": "Linha de envase · sensores (dados simulados)",
-      "gridPos": {
-        "x": 0,
-        "y": 17,
-        "w": 24,
-        "h": 1
-      },
-      "collapsed": false,
-      "panels": []
-    },
-    {
-      "id": 17,
-      "type": "gauge",
+      "id": 9,
+      "type": "stat",
       "title": "Vibração RMS",
       "gridPos": {
-        "x": 0,
-        "y": 18,
+        "x": 7,
+        "y": 2,
         "w": 6,
-        "h": 6
+        "h": 4
       },
       "targets": [
         {
@@ -857,8 +450,6 @@
       "fieldConfig": {
         "defaults": {
           "unit": "suffix: mm/s",
-          "min": 0,
-          "max": 10,
           "decimals": 1,
           "thresholds": {
             "mode": "absolute",
@@ -891,8 +482,13 @@
           "fields": "",
           "values": false
         },
-        "showThresholdMarkers": true,
-        "showThresholdLabels": false
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
       },
       "datasource": {
         "type": "grafana-testdata-datasource",
@@ -900,14 +496,14 @@
       }
     },
     {
-      "id": 18,
-      "type": "gauge",
+      "id": 10,
+      "type": "stat",
       "title": "Temperatura",
       "gridPos": {
-        "x": 6,
-        "y": 18,
+        "x": 13,
+        "y": 2,
         "w": 6,
-        "h": 6
+        "h": 4
       },
       "targets": [
         {
@@ -927,8 +523,6 @@
       "fieldConfig": {
         "defaults": {
           "unit": "celsius",
-          "min": 0,
-          "max": 100,
           "decimals": 0,
           "thresholds": {
             "mode": "absolute",
@@ -961,8 +555,13 @@
           "fields": "",
           "values": false
         },
-        "showThresholdMarkers": true,
-        "showThresholdLabels": false
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
       },
       "datasource": {
         "type": "grafana-testdata-datasource",
@@ -970,14 +569,14 @@
       }
     },
     {
-      "id": 19,
-      "type": "gauge",
+      "id": 11,
+      "type": "stat",
       "title": "Velocidade da esteira",
       "gridPos": {
-        "x": 12,
-        "y": 18,
-        "w": 6,
-        "h": 6
+        "x": 19,
+        "y": 2,
+        "w": 5,
+        "h": 4
       },
       "targets": [
         {
@@ -997,8 +596,6 @@
       "fieldConfig": {
         "defaults": {
           "unit": "suffix: m/s",
-          "min": 0,
-          "max": 0.6,
           "decimals": 2,
           "thresholds": {
             "mode": "absolute",
@@ -1027,8 +624,13 @@
           "fields": "",
           "values": false
         },
-        "showThresholdMarkers": true,
-        "showThresholdLabels": false
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
       },
       "datasource": {
         "type": "grafana-testdata-datasource",
@@ -1036,14 +638,14 @@
       }
     },
     {
-      "id": 20,
-      "type": "gauge",
-      "title": "Saúde da linha",
+      "id": 12,
+      "type": "barchart",
+      "title": "Ataques no Metatron por ferramenta (ilustrativo)",
       "gridPos": {
-        "x": 18,
-        "y": 18,
-        "w": 6,
-        "h": 6
+        "x": 7,
+        "y": 6,
+        "w": 17,
+        "h": 8
       },
       "targets": [
         {
@@ -1052,121 +654,31 @@
             "type": "grafana-testdata-datasource",
             "uid": "testdata"
           },
-          "scenarioId": "random_walk",
-          "startValue": 88,
-          "min": 85,
-          "max": 92,
-          "spread": 0.6,
-          "noise": 0
+          "scenarioId": "csv_content",
+          "csvContent": "Ferramenta,Achados\nNmap,4\nHydra,2\nMetasploit,1\nTrivy,3\nIA,4"
         }
       ],
       "fieldConfig": {
         "defaults": {
-          "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "decimals": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "red",
-                "value": null
-              },
-              {
-                "color": "orange",
-                "value": 70
-              },
-              {
-                "color": "green",
-                "value": 85
-              }
-            ]
-          },
-          "color": {
-            "mode": "thresholds"
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
-          "fields": "",
-          "values": false
-        },
-        "showThresholdMarkers": true,
-        "showThresholdLabels": false
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 21,
-      "type": "timeseries",
-      "title": "Vibração (mm/s RMS)",
-      "gridPos": {
-        "x": 0,
-        "y": 24,
-        "w": 8,
-        "h": 6
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "random_walk",
-          "startValue": 2.8,
-          "min": 2,
-          "max": 5,
-          "spread": 0.4,
-          "noise": 0
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: mm/s",
-          "decimals": 1,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 4.5
-              }
-            ]
-          },
           "color": {
             "mode": "fixed",
             "fixedColor": "#FF780A"
           },
           "custom": {
-            "thresholdsStyle": {
-              "mode": "dashed"
-            },
-            "fillOpacity": 12,
-            "lineWidth": 2
+            "fillOpacity": 90,
+            "lineWidth": 0
           }
         },
         "overrides": []
       },
       "options": {
+        "xField": "Ferramenta",
+        "orientation": "vertical",
+        "showValue": "always",
         "legend": {
-          "showLegend": false,
-          "displayMode": "list",
-          "placement": "bottom"
-        }
+          "showLegend": false
+        },
+        "barWidth": 0.5
       },
       "datasource": {
         "type": "grafana-testdata-datasource",
@@ -1174,790 +686,14 @@
       }
     },
     {
-      "id": 22,
-      "type": "timeseries",
-      "title": "Temperatura (°C)",
-      "gridPos": {
-        "x": 8,
-        "y": 24,
-        "w": 8,
-        "h": 6
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "random_walk",
-          "startValue": 68,
-          "min": 60,
-          "max": 82,
-          "spread": 2,
-          "noise": 0
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "celsius",
-          "decimals": 0,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 80
-              }
-            ]
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#FF780A"
-          },
-          "custom": {
-            "thresholdsStyle": {
-              "mode": "dashed"
-            },
-            "fillOpacity": 12,
-            "lineWidth": 2
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": false,
-          "displayMode": "list",
-          "placement": "bottom"
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 23,
-      "type": "timeseries",
-      "title": "Velocidade da esteira (m/s)",
-      "gridPos": {
-        "x": 16,
-        "y": 24,
-        "w": 8,
-        "h": 6
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "random_walk",
-          "startValue": 0.42,
-          "min": 0.35,
-          "max": 0.5,
-          "spread": 0.02,
-          "noise": 0
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "unit": "suffix: m/s",
-          "decimals": 2,
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "transparent",
-                "value": null
-              },
-              {
-                "color": "red",
-                "value": 0.36
-              }
-            ]
-          },
-          "color": {
-            "mode": "fixed",
-            "fixedColor": "#FF780A"
-          },
-          "custom": {
-            "thresholdsStyle": {
-              "mode": "dashed"
-            },
-            "fillOpacity": 12,
-            "lineWidth": 2
-          }
-        },
-        "overrides": []
-      },
-      "options": {
-        "legend": {
-          "showLegend": false,
-          "displayMode": "list",
-          "placement": "bottom"
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 24,
-      "type": "row",
-      "title": "Pipeline de dados",
-      "gridPos": {
-        "x": 0,
-        "y": 30,
-        "w": 24,
-        "h": 1
-      },
-      "collapsed": false,
-      "panels": []
-    },
-    {
-      "id": 25,
+      "id": 13,
       "type": "canvas",
-      "title": "Caminho do dado (verde: bucket provisionado · cinza: planejado)",
+      "title": "Metatron: ataques só na réplica isolada, nunca no ambiente oficial",
       "gridPos": {
         "x": 0,
-        "y": 31,
-        "w": 24,
-        "h": 7
-      },
-      "options": {
-        "inlineEditing": false,
-        "showAdvancedTypes": true,
-        "panZoom": false,
-        "root": {
-          "type": "frame",
-          "name": "root",
-          "elements": [
-            {
-              "type": "rectangle",
-              "name": "sensores",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Sensores\nvibração, temp., esteira"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 0.4,
-                "right": 82.0,
-                "top": 10,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "gateway",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "gateway",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Gateway de borda\nModbus / MQTT"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 20.799999999999997,
-                "right": 61.6,
-                "top": 10,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "broker",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "broker",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Mosquitto / IoT Hub\nAzure"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 41.199999999999996,
-                "right": 41.2,
-                "top": 10,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "api",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "api",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "API Gateway\nAWS"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 61.599999999999994,
-                "right": 20.8,
-                "top": 10,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "bronze",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "bronze",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "S3 Bronze\ndado bruto"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#18261a"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#73BF69"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 82.0,
-                "right": 0.4,
-                "top": 10,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "silver",
-                  "source": {
-                    "x": 0,
-                    "y": -1
-                  },
-                  "target": {
-                    "x": 0,
-                    "y": 1
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "silver",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "S3 Silver\nPySpark"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#18261a"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#73BF69"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 82.0,
-                "right": 0.4,
-                "top": 110,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "gold",
-                  "source": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "gold",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "S3 Gold\nmodelo preditivo"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#18261a"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#73BF69"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 61.599999999999994,
-                "right": 20.8,
-                "top": 110,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "influx",
-                  "source": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "influx",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "InfluxDB\nséries temporais"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 41.199999999999996,
-                "right": 41.2,
-                "top": 110,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "grafana",
-                  "source": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "grafana",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Grafana\npainéis e alertas"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 20.799999999999997,
-                "right": 61.6,
-                "top": 110,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "gestor",
-                  "source": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "gestor",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Mecânico / gestor\ndecisão"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 0.4,
-                "right": 82.0,
-                "top": 110,
-                "height": 56
-              }
-            }
-          ],
-          "background": {
-            "color": {
-              "fixed": "transparent"
-            }
-          },
-          "border": {
-            "color": {
-              "fixed": "transparent"
-            }
-          },
-          "constraint": {
-            "horizontal": "left",
-            "vertical": "top"
-          },
-          "placement": {
-            "left": 0,
-            "top": 0,
-            "width": 100,
-            "height": 100
-          }
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 26,
-      "type": "row",
-      "title": "Metatron · ambiente dedicado e controlado",
-      "gridPos": {
-        "x": 0,
-        "y": 38,
-        "w": 24,
-        "h": 1
-      },
-      "collapsed": false,
-      "panels": []
-    },
-    {
-      "id": 27,
-      "type": "canvas",
-      "title": "Isolamento: os ataques acontecem só no Metatron (laranja), nunca no ambiente oficial",
-      "gridPos": {
-        "x": 0,
-        "y": 39,
-        "w": 24,
-        "h": 9
+        "y": 14,
+        "w": 16,
+        "h": 6
       },
       "options": {
         "inlineEditing": false,
@@ -1973,7 +709,7 @@
               "config": {
                 "text": {
                   "mode": "fixed",
-                  "fixed": "Ambiente oficial do PI\ndados reais · sem ataques"
+                  "fixed": "Ambiente oficial do PI\nsensores → S3 → Grafana"
                 },
                 "align": "center",
                 "valign": "middle",
@@ -1999,9 +735,9 @@
               },
               "placement": {
                 "left": 0.5,
-                "right": 82.5,
-                "top": 85,
-                "height": 70
+                "right": 84.5,
+                "top": 40,
+                "height": 68
               }
             },
             {
@@ -2010,7 +746,7 @@
               "config": {
                 "text": {
                   "mode": "fixed",
-                  "fixed": "Isolamento\nsem rota de rede"
+                  "fixed": "Isolado\nsem rota"
                 },
                 "align": "center",
                 "valign": "middle",
@@ -2035,10 +771,10 @@
                 "vertical": "top"
               },
               "placement": {
-                "left": 20,
-                "right": 69,
-                "top": 85,
-                "height": 70
+                "left": 18,
+                "right": 71,
+                "top": 50,
+                "height": 48
               }
             },
             {
@@ -2047,7 +783,7 @@
               "config": {
                 "text": {
                   "mode": "fixed",
-                  "fixed": "Kali Linux\nmáquina atacante"
+                  "fixed": "Kali Linux\natacante"
                 },
                 "align": "center",
                 "valign": "middle",
@@ -2072,10 +808,10 @@
                 "vertical": "top"
               },
               "placement": {
-                "left": 35,
-                "right": 49,
-                "top": 85,
-                "height": 70
+                "left": 33,
+                "right": 51,
+                "top": 50,
+                "height": 48
               },
               "connections": [
                 {
@@ -2146,7 +882,7 @@
               "config": {
                 "text": {
                   "mode": "fixed",
-                  "fixed": "Nmap\nreconhecimento"
+                  "fixed": "Nmap"
                 },
                 "align": "center",
                 "valign": "middle",
@@ -2171,10 +907,10 @@
                 "vertical": "top"
               },
               "placement": {
-                "left": 57,
-                "right": 28,
-                "top": 10,
-                "height": 56
+                "left": 56,
+                "right": 29,
+                "top": 4,
+                "height": 44
               },
               "connections": [
                 {
@@ -2205,7 +941,7 @@
               "config": {
                 "text": {
                   "mode": "fixed",
-                  "fixed": "Hydra\nforça bruta"
+                  "fixed": "Hydra"
                 },
                 "align": "center",
                 "valign": "middle",
@@ -2230,10 +966,10 @@
                 "vertical": "top"
               },
               "placement": {
-                "left": 57,
-                "right": 28,
-                "top": 95,
-                "height": 56
+                "left": 56,
+                "right": 29,
+                "top": 58,
+                "height": 44
               },
               "connections": [
                 {
@@ -2264,7 +1000,7 @@
               "config": {
                 "text": {
                   "mode": "fixed",
-                  "fixed": "Metasploit\nexploração"
+                  "fixed": "Metasploit"
                 },
                 "align": "center",
                 "valign": "middle",
@@ -2289,10 +1025,10 @@
                 "vertical": "top"
               },
               "placement": {
-                "left": 57,
-                "right": 28,
-                "top": 180,
-                "height": 56
+                "left": 56,
+                "right": 29,
+                "top": 112,
+                "height": 44
               },
               "connections": [
                 {
@@ -2323,7 +1059,7 @@
               "config": {
                 "text": {
                   "mode": "fixed",
-                  "fixed": "LocalStack\nréplica do alvo: S3, IAM"
+                  "fixed": "LocalStack\nréplica: S3, IAM"
                 },
                 "align": "center",
                 "valign": "middle",
@@ -2348,10 +1084,10 @@
                 "vertical": "top"
               },
               "placement": {
-                "left": 79,
+                "left": 78,
                 "right": 1,
-                "top": 85,
-                "height": 70
+                "top": 50,
+                "height": 48
               }
             }
           ],
@@ -2383,749 +1119,29 @@
       }
     },
     {
-      "id": 28,
+      "id": 14,
       "type": "text",
-      "title": "Por que o Metatron existe",
+      "title": "Parecer da IA (exemplo, sem chamada real)",
       "gridPos": {
-        "x": 0,
-        "y": 48,
-        "w": 12,
-        "h": 8
-      },
-      "options": {
-        "mode": "markdown",
-        "content": "O Metatron é um ambiente **dedicado e controlado** onde atacamos uma réplica da arquitetura, sem expor o ambiente oficial do PI.\n\n- **Simular ataques** reais sem risco para dados e operação\n- **Identificar vulnerabilidades** antes que alguém as explore\n- **Avaliar as proteções**: o ataque é repetido depois da correção\n- **Medir a resiliência** e registrar oportunidades de melhoria"
-      }
-    },
-    {
-      "id": 29,
-      "type": "text",
-      "title": "Arsenal",
-      "gridPos": {
-        "x": 12,
-        "y": 48,
-        "w": 12,
-        "h": 8
-      },
-      "options": {
-        "mode": "markdown",
-        "content": "| Ferramenta | Papel | Situação |\n|---|---|---|\n| Kali Linux | Máquina atacante (KasmVNC) | Instalado |\n| Nmap | Mapear portas e serviços | Instalado |\n| Hydra | Testar senhas por força bruta | Planejado |\n| Metasploit | Explorar vulnerabilidades conhecidas | Planejado |\n| Gemini / Grok | Apoiar a análise de ameaças | Planejado |"
-      }
-    },
-    {
-      "id": 30,
-      "type": "row",
-      "title": "Pipeline DevSecOps · do código ao laudo",
-      "gridPos": {
-        "x": 0,
-        "y": 56,
-        "w": 24,
-        "h": 1
-      },
-      "collapsed": false,
-      "panels": []
-    },
-    {
-      "id": 31,
-      "type": "canvas",
-      "title": "Etapas (laranja: Metatron · verde: já existe · cinza: planejado)",
-      "gridPos": {
-        "x": 0,
-        "y": 57,
-        "w": 24,
-        "h": 4
-      },
-      "options": {
-        "inlineEditing": false,
-        "showAdvancedTypes": true,
-        "panZoom": false,
-        "root": {
-          "type": "frame",
-          "name": "root",
-          "elements": [
-            {
-              "type": "rectangle",
-              "name": "ci",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "CI/CD\nGitHub"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 0.3,
-                "right": 89.3,
-                "top": 12,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "sast",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "sast",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "SAST\nTrivy"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 12.8,
-                "right": 76.8,
-                "top": 12,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "deploy",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "deploy",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Deploy\nMetatron"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#2b1a0b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#FF780A"
-                },
-                "width": 2
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 25.3,
-                "right": 64.3,
-                "top": 12,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "recon",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "recon",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Recon\nNmap"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#18261a"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#73BF69"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 37.8,
-                "right": 51.8,
-                "top": 12,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "brute",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "brute",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Acesso\nHydra"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 50.3,
-                "right": 39.3,
-                "top": 12,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "exploit",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "exploit",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Exploração\nMetasploit"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 62.8,
-                "right": 26.8,
-                "top": 12,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "ia",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "ia",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Análise\nGemini / Grok"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 75.3,
-                "right": 14.3,
-                "top": 12,
-                "height": 56
-              },
-              "connections": [
-                {
-                  "targetName": "laudo",
-                  "source": {
-                    "x": 1,
-                    "y": 0
-                  },
-                  "target": {
-                    "x": -1,
-                    "y": 0
-                  },
-                  "path": "straight",
-                  "color": {
-                    "fixed": "#8e8e99"
-                  },
-                  "size": {
-                    "fixed": 2,
-                    "min": 1,
-                    "max": 10
-                  }
-                }
-              ]
-            },
-            {
-              "type": "rectangle",
-              "name": "laudo",
-              "config": {
-                "text": {
-                  "mode": "fixed",
-                  "fixed": "Laudo\ncorrigir e retestar"
-                },
-                "align": "center",
-                "valign": "middle",
-                "size": 12,
-                "color": {
-                  "fixed": "#e3e4ea"
-                }
-              },
-              "background": {
-                "color": {
-                  "fixed": "#22252b"
-                }
-              },
-              "border": {
-                "color": {
-                  "fixed": "#8e8e99"
-                },
-                "width": 1
-              },
-              "constraint": {
-                "horizontal": "scale",
-                "vertical": "top"
-              },
-              "placement": {
-                "left": 87.8,
-                "right": 1.8,
-                "top": 12,
-                "height": 56
-              }
-            }
-          ],
-          "background": {
-            "color": {
-              "fixed": "transparent"
-            }
-          },
-          "border": {
-            "color": {
-              "fixed": "transparent"
-            }
-          },
-          "constraint": {
-            "horizontal": "left",
-            "vertical": "top"
-          },
-          "placement": {
-            "left": 0,
-            "top": 0,
-            "width": 100,
-            "height": 100
-          }
-        }
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 32,
-      "type": "table",
-      "title": "Cenários de ataque (resultados ilustrativos)",
-      "gridPos": {
-        "x": 0,
-        "y": 61,
-        "w": 24,
-        "h": 7
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "datasource": {
-            "type": "grafana-testdata-datasource",
-            "uid": "testdata"
-          },
-          "scenarioId": "csv_content",
-          "csvContent": "Fase,Cenário,Ferramenta,Alvo,Mitigação,Risco,Status\nAcesso,Força bruta no SSH,Hydra,EC2 porta 22,\"Só chave, restringir IP de origem\",Crítico,Aberto\nAcesso,Senha fraca no desktop remoto,Hydra,KasmVNC porta 6901,\"Senha forte fora do código, restringir IP\",Alto,Aberto\nExploração,Broker sem autenticação,Metasploit,Mosquitto (MQTT),TLS e autenticação,Alto,Aberto\nRecon,Portas expostas na internet,Nmap,Security group,Liberar só IPs da equipe,Médio,Aberto\nRecon,Enumeração de buckets,\"Nmap, AWS CLI\",S3 (LocalStack),Bloqueio de acesso público,Baixo,Mitigado"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "left"
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Risco"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "Crítico": {
-                        "color": "dark-red",
-                        "index": 0
-                      },
-                      "Alto": {
-                        "color": "red",
-                        "index": 1
-                      },
-                      "Médio": {
-                        "color": "#FF780A",
-                        "index": 2
-                      },
-                      "Baixo": {
-                        "color": "#5f6168",
-                        "index": 3
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Status"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "Aberto": {
-                        "color": "#FF780A",
-                        "index": 0
-                      },
-                      "Mitigado": {
-                        "color": "green",
-                        "index": 1
-                      }
-                    }
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Fase"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 90
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Ferramenta"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 120
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Alvo"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 170
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Mitigação"
-            },
-            "properties": [
-              {
-                "id": "custom.width",
-                "value": 300
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true
-      },
-      "datasource": {
-        "type": "grafana-testdata-datasource",
-        "uid": "testdata"
-      }
-    },
-    {
-      "id": 33,
-      "type": "row",
-      "title": "Camada de IA · análise de ameaças",
-      "gridPos": {
-        "x": 0,
-        "y": 68,
-        "w": 24,
-        "h": 1
-      },
-      "collapsed": false,
-      "panels": []
-    },
-    {
-      "id": 34,
-      "type": "text",
-      "title": "Como a IA entra",
-      "gridPos": {
-        "x": 0,
-        "y": 69,
+        "x": 16,
+        "y": 14,
         "w": 8,
-        "h": 9
+        "h": 6
       },
       "options": {
         "mode": "markdown",
-        "content": "1. **Coleta**: saídas do Nmap, Hydra, Metasploit e Trivy\n2. **Envio** ao Gemini ou Grok, sem credenciais nem dados reais\n3. **Classificação** por risco e componente\n4. **Sugestão** de mitigação para cada achado\n5. **Revisão humana** antes do laudo\n\nA IA acelera a triagem; a decisão é da equipe."
+        "content": "**Crítico** · portas 22 e 6901 abertas para `0.0.0.0/0`: restringir IP.\n\n**Alto** · senha do KasmVNC fraca e no código: trocar.\n\n**Alto** · MQTT sem TLS: exigir TLS e autenticação.\n\nRevisão humana antes do laudo."
       }
     },
     {
-      "id": 35,
-      "type": "bargauge",
-      "title": "Prioridade sugerida pela IA (ilustrativo)",
+      "id": 15,
+      "type": "stat",
+      "title": "Saúde da linha",
       "gridPos": {
-        "x": 8,
-        "y": 69,
+        "x": 0,
+        "y": 20,
         "w": 6,
-        "h": 9
+        "h": 2
       },
       "targets": [
         {
@@ -3134,23 +1150,96 @@
             "type": "grafana-testdata-datasource",
             "uid": "testdata"
           },
-          "scenarioId": "csv_content",
-          "csvContent": "Achado,Prioridade\nSSH aberto,95\nSenha KasmVNC,88\nMQTT sem TLS,72\nPortas expostas,60\nBuckets,20"
+          "scenarioId": "random_walk",
+          "startValue": 88,
+          "min": 85,
+          "max": 92,
+          "spread": 0.6,
+          "noise": 0
         }
       ],
       "fieldConfig": {
         "defaults": {
           "unit": "percent",
-          "min": 0,
-          "max": 100,
-          "color": {
-            "mode": "thresholds"
-          },
+          "decimals": 0,
           "thresholds": {
             "mode": "absolute",
             "steps": [
               {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
                 "color": "green",
+                "value": 85
+              }
+            ]
+          },
+          "color": {
+            "mode": "thresholds"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 16
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
+      }
+    },
+    {
+      "id": 16,
+      "type": "stat",
+      "title": "Score de segurança",
+      "gridPos": {
+        "x": 6,
+        "y": 20,
+        "w": 6,
+        "h": 2
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "random_walk",
+          "startValue": 62,
+          "min": 60,
+          "max": 64,
+          "spread": 0.5,
+          "noise": 0
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
                 "value": null
               },
               {
@@ -3158,26 +1247,32 @@
                 "value": 50
               },
               {
-                "color": "red",
+                "color": "green",
                 "value": 80
               }
             ]
+          },
+          "color": {
+            "mode": "thresholds"
           }
         },
         "overrides": []
       },
       "options": {
         "reduceOptions": {
-          "calcs": [],
+          "calcs": [
+            "lastNotNull"
+          ],
           "fields": "",
-          "values": true
+          "values": false
         },
-        "displayMode": "lcd",
-        "orientation": "horizontal",
-        "showUnfilled": true,
-        "valueMode": "color",
-        "namePlacement": "top",
-        "sizing": "auto"
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 16
+        }
       },
       "datasource": {
         "type": "grafana-testdata-datasource",
@@ -3185,18 +1280,105 @@
       }
     },
     {
-      "id": 36,
-      "type": "text",
-      "title": "Parecer da IA (exemplo escrito à mão, sem chamada real)",
+      "id": 17,
+      "type": "stat",
+      "title": "ETL · PySpark",
       "gridPos": {
-        "x": 14,
-        "y": 69,
-        "w": 10,
-        "h": 9
+        "x": 12,
+        "y": 20,
+        "w": 6,
+        "h": 2
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "status\nPLANEJADO"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5f6168"
+          }
+        },
+        "overrides": []
       },
       "options": {
-        "mode": "markdown",
-        "content": "**1 · Crítico.** Portas 22 e 6901 aceitam qualquer IP (`0.0.0.0/0`). Restrinja a origem no security group.\n\n**2 · Alto.** A senha do desktop remoto é fraca e está no código. Troque-a e tire-a do repositório.\n\n**3 · Alto.** O broker MQTT precisa de TLS e autenticação antes de produção.\n\n**Próximo passo:** corrigir e rodar o mesmo ataque no Metatron para confirmar."
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 16
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
+      }
+    },
+    {
+      "id": 18,
+      "type": "stat",
+      "title": "Dados",
+      "gridPos": {
+        "x": 18,
+        "y": 20,
+        "w": 6,
+        "h": 2
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "status\nILUSTRATIVOS"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#5f6168"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 16
+        }
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
       }
     }
   ]
