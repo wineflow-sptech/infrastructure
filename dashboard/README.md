@@ -14,20 +14,33 @@ Abra http://localhost:3000 (acesso anônimo, somente leitura). Para parar: `dock
 
 Para usar em outro Grafana, importe `dashboards/metatron-devsecops.json` e tenha um datasource TestData.
 
-## O que é real e o que é ilustrativo
+## O que o painel mostra
 
-- **Existe hoje:** EC2 com os containers Kali e LocalStack, Nmap e buckets S3 bronze, silver e gold.
-- **Planejado:** ingestão IoT, processamento, CI/CD, Hydra, Metasploit e integração com Gemini/Grok.
-- **Ilustrativo:** leituras dos sensores (geradas pelo TestData), status dos cenários de ataque e parecer da IA. Nenhum ataque foi executado para gerar o painel.
+Monitorização unificada do WineFlow em uma tela. Todos os valores são simulados (TestData).
+
+| Indicador | Estados |
+|---|---|
+| S3 · Data Lake | ATIVO / INATIVO |
+| VPC · rede | SEGURA / ATENÇÃO / EXPOSTA |
+| IA · Gemini / Grok | RODANDO / PARADA |
+| ETL (PySpark) | ATIVA / INATIVA |
+| Matriz de segurança | Achados abertos no Metatron: crítico, alto, médio e baixo |
+| Saúde da plataforma | % de checagens OK |
+
+O VPC aparece como **ATENÇÃO** porque, no Terraform real, as portas 22 e 6901 aceitam qualquer IP.
+
+### Saúde da plataforma
+
+É a média de cinco checagens (1 = OK, 0 = falha): S3, VPC, IA, ETL e Metatron (Kali). O Grafana faz a conta. Com o VPC em atenção, 4 de 5 estão OK, então a saúde é **80%**. A cor fica verde a partir de 90%, laranja a partir de 70% e vermelha abaixo disso.
+
+### Mudar um status
+
+Em `dashboards/metatron-devsecops.json`, troque o texto do `csvContent` do painel (por exemplo, `status\nATIVO` → `status\nINATIVO`). Atualize também a linha correspondente no `csvContent` da Saúde (`VPC,0` → `VPC,1`) para a conta acompanhar. O Grafana recarrega o arquivo em alguns segundos.
 
 ## Roteiro de apresentação
 
-O painel cabe em uma tela, no estilo de um centro de comando:
+1. KPIs do topo: a infraestrutura (S3, VPC) e a IA estão de pé?
+2. Matriz de segurança: o que os testes no Metatron encontraram, por gravidade.
+3. Rodapé: a saúde resume tudo em um número, e o ETL mostra se os dados estão sendo processados.
 
-1. Faixa de status: o que está no ar (S3, Kali) e o que ainda é planejado (IA).
-2. Matriz de segurança: achados por gravidade.
-3. Sensores e ataques por ferramenta (Nmap, Hydra, Metasploit, Trivy, IA).
-4. Metatron: o Kali ataca só a réplica no LocalStack, isolada do ambiente oficial.
-5. Parecer da IA e rodapé com saúde da linha e score de segurança.
-
-Use os testes somente contra o ambiente do Metatron.
+Os testes de segurança rodam somente no ambiente do Metatron, nunca no ambiente oficial do PI.
