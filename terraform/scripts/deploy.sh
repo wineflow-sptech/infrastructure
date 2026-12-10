@@ -31,8 +31,25 @@ while IFS='=' read -r key value; do
             export "TF_VAR_key_name=$value" ;;
         LOCALSTACK_AUTH_TOKEN)
             export "TF_VAR_localstack_auth_token=$value" ;;
+        GRAFANA_ALLOWED_CIDR)
+            grafana_cidrs="$value" ;;
     esac
 done < "$DOTENV_PATH"
+
+# Quem pode acessar o Grafana (3000) e o SSH da EC2 grafana. Sem GRAFANA_ALLOWED_CIDR
+# no .env, libera so o IP publico atual desta maquina.
+if [[ -z "${grafana_cidrs:-}" ]]; then
+    if my_ip="$(curl -fsS --max-time 10 https://checkip.amazonaws.com)"; then
+        grafana_cidrs="$(echo "$my_ip" | tr -d '[:space:]')/32"
+        echo -e "\033[33m[DEPLOY - PROD] Grafana liberado so para o seu IP atual: $grafana_cidrs\033[0m"
+    else
+        echo -e "\033[33m[DEPLOY - PROD] IP publico nao encontrado: Grafana sobe sem acesso de entrada.\033[0m"
+    fi
+fi
+if [[ -n "${grafana_cidrs:-}" ]]; then
+    cidr_list="$(echo "$grafana_cidrs" | tr -d ' ' | sed 's/[^,][^,]*/"&"/g')"
+    export "TF_VAR_grafana_allowed_cidrs=[$cidr_list]"
+fi
 
 # SCP do Academy nega s3:GetBucketObjectLockConfiguration, quebrando o refresh dos buckets
 TF_ARGS=(-refresh=false)

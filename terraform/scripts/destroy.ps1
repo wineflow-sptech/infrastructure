@@ -36,7 +36,8 @@ Write-Host "[DESTROY - PROD] Destruindo infra (exceto buckets S3)..." -Foregroun
 Set-Location (Join-Path $PSScriptRoot "..")
 
 terraform destroy -auto-approve -refresh=false `
-    -target="module.ec2"
+    -target="module.ec2" `
+    -target="module.grafana"
 
 if ($LASTEXITCODE -ne 0) {
     Set-Location $OriginalPath
@@ -44,7 +45,7 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 Write-Host ""
-Write-Host "  Infra destruida (EC2, security group)." -ForegroundColor Green
+Write-Host "  Infra destruida (EC2 kali e grafana, security groups)." -ForegroundColor Green
 Write-Host "  Key pair SSH NAO e gerenciado pelo Terraform - apague manualmente se precisar." -ForegroundColor Yellow
 Write-Host "  Buckets S3 NAO foram apagados - SCP do Academy nega s3:DeleteBucket." -ForegroundColor Yellow
 

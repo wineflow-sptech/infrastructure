@@ -133,6 +133,85 @@ module "ec2" {
   })
 }
 
+# -- EC2 do painel DevSecOps (Grafana) -----------------------------------------
+variable "grafana_allowed_cidrs" {
+  description = "CIDRs que podem acessar o Grafana (3000) e o SSH da EC2 grafana. Vazio = nenhum acesso de entrada."
+  type        = list(string)
+  default     = []
+}
+
+variable "grafana_git_ref" {
+  description = "Branch do repositorio que a EC2 grafana baixa no primeiro boot."
+  type        = string
+  default     = "feat/adiciona-painel-sec-ops" # trocar para "main" depois do merge
+}
+
+data "aws_security_groups" "existing_grafana_sg" {
+  filter {
+    name   = "group-name"
+    values = ["wineflow-sg-grafana-${local.environment}"]
+  }
+
+  filter {
+    name   = "vpc-id"
+    values = [data.aws_vpc.default.id]
+  }
+
+  lifecycle {
+    postcondition {
+      condition     = length(self.ids) <= 1
+      error_message = "Mais de um security group com o nome wineflow-sg-grafana-${local.environment} (${join(", ", self.ids)}). Remova os duplicados manualmente antes de rodar o deploy de novo."
+    }
+  }
+}
+
+data "aws_instances" "existing_grafana" {
+  instance_tags = {
+    Name = "wineflow-ec2-grafana-${local.environment}"
+  }
+
+  instance_state_names = ["pending", "running", "stopping", "stopped"]
+
+  lifecycle {
+    postcondition {
+      condition     = length(self.ids) <= 1
+      error_message = "Mais de uma instancia EC2 com a tag Name=wineflow-ec2-grafana-${local.environment} (${join(", ", self.ids)}). Termine as duplicadas manualmente antes de rodar o deploy de novo."
+    }
+  }
+}
+
+import {
+  for_each = length(data.aws_security_groups.existing_grafana_sg.ids) > 0 ? { one = data.aws_security_groups.existing_grafana_sg.ids[0] } : {}
+  to       = module.grafana.aws_security_group.this
+  id       = each.value
+}
+
+import {
+  for_each = length(data.aws_instances.existing_grafana.ids) > 0 ? { one = data.aws_instances.existing_grafana.ids[0] } : {}
+  to       = module.grafana.aws_instance.this
+  id       = each.value
+}
+
+module "grafana" {
+  source = "./modules/ec2"
+
+  environment      = local.environment
+  instance_name    = "grafana"
+  ami_id           = data.aws_ami.ubuntu.id
+  instance_type    = "t3.small"
+  root_volume_size = 20
+  vpc_id           = data.aws_vpc.default.id
+  subnet_id        = sort(data.aws_subnets.default.ids)[0]
+  key_name         = var.key_name
+  # Sem CIDR informado a instancia nao aceita nenhuma conexao de entrada.
+  ingress_ports       = length(var.grafana_allowed_cidrs) > 0 ? [22, 3000] : []
+  allowed_cidr_blocks = var.grafana_allowed_cidrs
+  user_data = templatefile("${path.module}/scripts/grafana-setup.sh", {
+    repo_url = "https://github.com/wineflow-sptech/infrastructure.git"
+    git_ref  = var.grafana_git_ref
+  })
+}
+
 # -- Buckets S3 (sufixo aleatorio gerado pela AWS via bucket_prefix) -------------
 module "s3" {
   for_each = local.buckets
@@ -148,4 +227,8 @@ output "kali_public_ip" {
 
 output "bucket_names" {
   value = { for k, m in module.s3 : k => m.bucket_id }
+}
+
+output "grafana_url" {
+  value = "http://${module.grafana.public_ip}:3000"
 }

@@ -38,6 +38,24 @@ if ($envVars.ContainsKey("LOCALSTACK_AUTH_TOKEN")) {
     Set-Item -Path "Env:TF_VAR_localstack_auth_token" -Value $envVars["LOCALSTACK_AUTH_TOKEN"]
 }
 
+# -- Quem pode acessar o Grafana (3000) e o SSH da EC2 grafana -----------------
+# GRAFANA_ALLOWED_CIDR=200.1.2.3/32 no .env (varios separados por virgula).
+# Sem valor, libera so o IP publico atual desta maquina (checkip.amazonaws.com).
+$grafanaCidrs = $envVars["GRAFANA_ALLOWED_CIDR"]
+if (-not $grafanaCidrs) {
+    try {
+        $myIp = (Invoke-RestMethod -Uri "https://checkip.amazonaws.com" -TimeoutSec 10).Trim()
+        $grafanaCidrs = "$myIp/32"
+        Write-Host "[DEPLOY - PROD] Grafana liberado so para o seu IP atual: $grafanaCidrs" -ForegroundColor Yellow
+    } catch {
+        Write-Host "[DEPLOY - PROD] IP publico nao encontrado: Grafana sobe sem acesso de entrada." -ForegroundColor Yellow
+    }
+}
+if ($grafanaCidrs) {
+    $cidrList = ($grafanaCidrs -split "," | ForEach-Object { '"' + $_.Trim() + '"' }) -join ","
+    Set-Item -Path "Env:TF_VAR_grafana_allowed_cidrs" -Value "[$cidrList]"
+}
+
 $varArgs = @("-refresh=false") # SCP do Academy nega s3:GetBucketObjectLockConfiguration, quebrando o refresh dos buckets
 
 # -- Terraform Init ------------------------------------------------------------
@@ -92,3 +110,9 @@ function Get-TFOutput($name) {
     $val = terraform output -raw $name 2>$null
     if ($val) { return $val } else { return "(unavailable)" }
 }
+
+Write-Host ""
+Write-Host "[DEPLOY - PROD] Concluido!" -ForegroundColor Green
+Write-Host "  Kali:    $(Get-TFOutput 'kali_public_ip')"
+Write-Host "  Grafana: $(Get-TFOutput 'grafana_url') (fica no ar uns 3 minutos depois do apply)"
+Set-Location $OriginalPath
